@@ -105,11 +105,11 @@ export function createTerminalRingShaderMaterial(): THREE.ShaderMaterial {
         if (uOpacity <= 0.01) discard;
         vec2 p = vUv * 2.0 - 1.0;
         float r = length(p);
-        if (r > 1.0 || r < 0.48) discard;
+        if (r > 1.0 || r < 0.72) discard;
 
-        float ring = smoothstep(0.48, 0.66, r) * smoothstep(1.0, 0.82, r);
-        float pulse = 0.72 + 0.28 * sin(uTime * uPulseSpeed);
-        gl_FragColor = vec4(uColor * 1.25, ring * pulse * uOpacity);
+        float ring = smoothstep(0.72, 0.84, r) * smoothstep(1.0, 0.88, r);
+        float pulse = 0.65 + 0.35 * sin(uTime * uPulseSpeed);
+        gl_FragColor = vec4(uColor * 1.1, ring * pulse * uOpacity * 0.85);
       }
     `,
   });
